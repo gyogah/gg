@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>보물은행 | 100% 국산 프리미엄 햇은행</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            green: '#4A5D2A',
+                            lightgreen: '#5B7036',
+                            darkgreen: '#2D3B16',
+                            gold: '#D99B26',
+                            lightgold: '#F7E7C4',
+                            cream: '#FAF7F0',
+                            amber: '#C76A28',
+                            dark: '#1E293B'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Pretendard', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+
+        body {
+            font-family: 'Pretendard', sans-serif;
+            background-color: #FAF7F0;
+            color: #2D3748;
+            overflow-x: hidden;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FAF7F0;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #4A5D2A;
+            border-radius: 4px;
+        }
+
+        /* Glassmorphism Navigation Header */
+        .glass-header {
+            background: rgba(250, 247, 240, 0.88);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(74, 93, 42, 0.12);
+        }
+
+        /* Floating elements effect */
+        .floating-card {
+            box-shadow: 0 10px 30px -5px rgba(74, 93, 42, 0.08), 0 4px 6px -2px rgba(0, 0, 0, 0.03);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .floating-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 35px -5px rgba(74, 93, 42, 0.16), 0 8px 10px -4px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Interactive Canvas Overlay */
+        #hero-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        /* Keyframes for Gentle Tree Sway */
+        @keyframes sway {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(1.5deg); }
+        }
+        .animate-sway {
+            animation: sway 6s ease-in-out infinite;
+            transform-origin: top center;
+        }
+    </style>
+</head>
+<body class="relative">
+
+    <!-- NAVIGATION HEADER -->
+    <header class="fixed top-0 left-0 right-0 z-50 glass-header transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <a href="#" class="flex items-center space-x-3 group">
+                <div class="w-10 h-10 rounded-full bg-brand-green flex items-center justify-center text-white shadow-md group-hover:bg-brand-gold transition-colors">
+                    <i class="fa-solid font-bold text-xl fa-seedling"></i>
+                </div>
+                <div class="flex flex-col">
+                    <span class="text-xl font-black tracking-tight text-brand-darkgreen">보물은행</span>
+                    <span class="text-[10px] text-brand-lightgreen font-semibold tracking-widest uppercase">Premium Ginkgo Nut</span>
+                </div>
+            </a>
+
+            <!-- Navigation Links -->
+            <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-gray-700">
+                <a href="#story" class="hover:text-brand-green transition-colors">브랜드 스토리</a>
+                <a href="#process" class="hover:text-brand-green transition-colors">품질 공정</a>
+                <a href="#recipe" class="hover:text-brand-green transition-colors">추천 레시피</a>
+                <a href="#reviews" class="hover:text-brand-green transition-colors">구매 후기 & FAQ</a>
+                <a href="#order" class="hover:text-brand-green transition-colors">주문하기</a>
+            </nav>
+
+            <!-- CTA Button -->
+            <div class="flex items-center space-x-3">
+                <a href="#order" class="bg-brand-green hover:bg-brand-darkgreen text-white px-5 py-2.5 rounded-full font-semibold text-sm shadow-md hover:shadow-lg transition-all transform hover:-translate-y-0.5">
+                    햇은행 주문하기 <i class="fa-solid fa-arrow-right ml-1"></i>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- SECTION 1: HERO SECTION WITH INTERACTIVE AUTO-FADING GINKGO CANVAS -->
+    <section class="relative min-h-screen pt-28 pb-16 flex items-center justify-center overflow-hidden bg-gradient-to-b from-amber-50/70 via-brand-cream to-brand-cream">
+        <!-- Canvas for Physics Falling & Auto-Dissolving Ginkgo Particles -->
+        <canvas id="hero-canvas"></canvas>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-20">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Left Text Content -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center space-x-2 bg-brand-green/10 text-brand-green font-bold text-xs sm:text-sm px-4 py-1.5 rounded-full border border-brand-green/20">
+                        <span class="w-2 h-2 rounded-full bg-brand-gold animate-ping"></span>
+                        <span>2026년 충남 공주 햇은행 당일 수확 출고</span>
+                    </div>
+
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-gray-900 leading-tight tracking-tight">
+                        자연이 준 고소함,<br>
+                        <span class="text-brand-green underline decoration-brand-gold/60 underline-offset-8">100% 국산</span> 프리미엄 햇은행
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-gray-600 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                        번거로운 껍질 까기 없이 <strong>완전 탈곡 및 무농약 3단계 암반수 세척</strong>을 거친 
+                        갓 털어낸 햇은행을 저온 신선 상태 그대로 집 앞으로 전해드립니다.
+                    </p>
+
+                    <!-- Action Buttons -->
+                    <div class="pt-4 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <a href="#order" class="w-full sm:w-auto bg-brand-amber hover:bg-amber-700 text-white font-bold px-8 py-4 rounded-2xl shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-1 text-center text-lg">
+                            할인 혜택 받고 구매하기
+                        </a>
+                        <button id="shake-btn" class="w-full sm:w-auto border-2 border-brand-green text-brand-green hover:bg-brand-green hover:text-white font-bold px-6 py-4 rounded-2xl transition-all flex items-center justify-center gap-2 group shadow-sm">
+                            <i class="fa-solid fa-tree text-brand-gold group-hover:text-white group-hover:animate-bounce"></i>
+                            <span>은행나무 털기 체험 (클릭!)</span>
+                        </button>
+                    </div>
+
+                    <!-- Particle Status Hint -->
+                    <div class="text-xs text-gray-400 font-medium flex items-center justify-center lg:justify-start gap-2 pt-1">
+                        <i class="fa-solid fa-wand-magic-sparkles text-brand-gold"></i>
+                        <span>스크롤하거나 버튼을 누르면 떨어지는 은행은 일정 시간 후 자동으로 사라집니다.</span>
+                    </div>
+
+                    <!-- Trust Badge Row -->
+                    <div class="pt-6 border-t border-gray-200/60 grid grid-cols-3 gap-4 max-w-md mx-auto lg:mx-0">
+                        <div class="text-center lg:text-left">
+                            <div class="text-2xl font-bold text-brand-green">100%</div>
+                            <div class="text-xs text-gray-500">국산 충남 공주산</div>
+                        </div>
+                        <div class="text-center lg:text-left">
+                            <div class="text-2xl font-bold text-brand-green">0%</div>
+                            <div class="text-xs text-gray-500">독성 겉/속껍질 제거</div>
+                        </div>
+                        <div class="text-center lg:text-left">
+                            <div class="text-2xl font-bold text-brand-green">4.9 / 5.0</div>
+                            <div class="text-xs text-gray-500">구매 고객 만족도</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Visual Element / Interactive Basket Target -->
+                <div class="lg:col-span-5 relative flex flex-col items-center justify-center">
+                    <!-- Tree Branch Visual Header -->
+                    <div class="absolute -top-12 right-0 left-0 flex justify-center opacity-90 pointer-events-none animate-sway">
+                        <svg width="260" height="90" viewBox="0 0 240 80" fill="none">
+                            <path d="M10 20 Q 80 50, 230 10" stroke="#4A5D2A" stroke-width="7" stroke-linecap="round"/>
+                            <path d="M40 30 Q 50 60, 30 70" stroke="#4A5D2A" stroke-width="3"/>
+                            <path d="M120 28 Q 140 55, 160 65" stroke="#4A5D2A" stroke-width="3.5"/>
+                            <circle cx="30" cy="70" r="6" fill="#D99B26"/>
+                            <circle cx="160" cy="65" r="7" fill="#D99B26"/>
+                            <circle cx="170" cy="72" r="5" fill="#D99B26"/>
+                        </svg>
+                    </div>
+
+                    <!-- Modern Basket Container -->
+                    <div id="basket-container" class="relative w-72 h-72 sm:w-80 sm:h-80 bg-gradient-to-br from-amber-100 via-amber-200/70 to-amber-300/60 rounded-full p-6 shadow-2xl border-8 border-white flex flex-col items-center justify-center text-center floating-card overflow-hidden">
+                        <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#4A5D2A_1px,transparent_1px)] [background-size:16px_16px]"></div>
+                        
+                        <img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=600&q=80" 
+                             alt="노릇한 은행구이" 
+                             class="w-40 h-40 sm:w-48 sm:h-48 object-cover rounded-full shadow-md border-4 border-white mb-2 transform hover:scale-105 transition-transform duration-500">
+                        
+                        <div class="bg-white/95 backdrop-blur-md px-4 py-2 rounded-xl shadow-sm border border-brand-gold/30">
+                            <span class="text-xs font-bold text-brand-darkgreen block">갓 구워낸 촉촉 고소함</span>
+                            <span class="text-[10px] text-gray-500">노릇노릇 영양 가득 햇은행</span>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-4 text-xs text-gray-400 flex items-center gap-1.5">
+                        <i class="fa-solid fa-arrow-down-long text-brand-green animate-bounce"></i>
+                        <span>스크롤하면 황금빛 은행이 연출됩니다</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 2: BRAND STORY & USP CARDS -->
+    <section id="story" class="py-20 bg-white relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-brand-green font-bold text-sm tracking-wider uppercase">Why Choose Us</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-gray-900 mt-2">
+                    기존 은행의 불편함은 버리고<br>
+                    <span class="text-brand-green">보물은행</span>만의 프리미엄을 담았습니다
+                </h2>
+                <p class="text-gray-600 mt-4 text-sm sm:text-base">
+                    손질의 번거로움과 냄새는 완전히 제거했습니다. 전자레인지나 프라이팬에 3분만 볶아 바로 드세요.
+                </p>
+            </div>
+
+            <!-- AS-IS vs TO-BE comparison grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+                <!-- Card 1 -->
+                <div class="bg-brand-cream rounded-3xl p-8 border border-brand-green/10 floating-card relative overflow-hidden">
+                    <div class="w-14 h-14 bg-brand-green/10 rounded-2xl flex items-center justify-center text-brand-green text-2xl font-bold mb-6">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">100% 완전 껍질 탈곡</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed mb-4">
+                        망치나 도구 없이 봉지만 열어 바로 조리하세요. 귀찮은 겉껍질과 속껍질을 깨끗하게 깐 상태로 배송됩니다.
+                    </p>
+                    <div class="bg-white/90 p-3 rounded-xl text-xs text-brand-darkgreen font-semibold flex items-center gap-2 border border-brand-green/10">
+                        <i class="fa-solid fa-circle-check text-brand-green"></i>
+                        <span>손질시간 0분 / 음식 쓰레기 0g</span>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-brand-cream rounded-3xl p-8 border border-brand-green/10 floating-card relative overflow-hidden">
+                    <div class="w-14 h-14 bg-brand-gold/20 rounded-2xl flex items-center justify-center text-brand-gold text-2xl font-bold mb-6">
+                        <i class="fa-solid fa-leaf"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">무농약 친환경 수확</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed mb-4">
+                        청정 공주 지역에서 약제를 뿌리지 않고 자연 바람과 햇살로 키워낸 건강하고 안전한 영양 먹거리입니다.
+                    </p>
+                    <div class="bg-white/90 p-3 rounded-xl text-xs text-brand-darkgreen font-semibold flex items-center gap-2 border border-brand-gold/20">
+                        <i class="fa-solid fa-circle-check text-brand-gold"></i>
+                        <span>친환경 인증 원물 100%</span>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-brand-cream rounded-3xl p-8 border border-brand-green/10 floating-card relative overflow-hidden">
+                    <div class="w-14 h-14 bg-brand-amber/10 rounded-2xl flex items-center justify-center text-brand-amber text-2xl font-bold mb-6">
+                        <i class="fa-solid fa-snowflake"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">당일 탈피 저온 포장</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed mb-4">
+                        수확 당일 탈곡 후 즉시 5℃ 이하 저온 신선 보관 체계로 수분을 지켜 탱글탱글하고 쫀득한 식감을 유지합니다.
+                    </p>
+                    <div class="bg-white/90 p-3 rounded-xl text-xs text-brand-darkgreen font-semibold flex items-center gap-2 border border-brand-amber/20">
+                        <i class="fa-solid fa-circle-check text-brand-amber"></i>
+                        <span>콜드체인 당일 안심 발송</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3: 4-STEP QUALITY PROCESS -->
+    <section id="process" class="py-20 bg-brand-cream">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-brand-green font-bold text-sm tracking-wider uppercase">Clean Process</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-gray-900 mt-2">
+                    수확부터 배송까지,<br>믿을 수 있는 4단계 위생 공정
+                </h2>
+            </div>
+
+            <!-- Interactive Step Process Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm relative">
+                    <span class="absolute top-4 right-4 text-3xl font-black text-gray-200">01</span>
+                    <div class="w-10 h-10 bg-brand-green text-white rounded-lg flex items-center justify-center font-bold mb-4">
+                        수확
+                    </div>
+                    <h4 class="font-bold text-lg text-gray-900 mb-2">당일 수확 및 선별</h4>
+                    <p class="text-xs text-gray-500 leading-relaxed">알이 굵고 알맞게 익은 고품질 햇은행만을 엄선하여 1차 수확합니다.</p>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm relative">
+                    <span class="absolute top-4 right-4 text-3xl font-black text-gray-200">02</span>
+                    <div class="w-10 h-10 bg-brand-green text-white rounded-lg flex items-center justify-center font-bold mb-4">
+                        탈곡
+                    </div>
+                    <h4 class="font-bold text-lg text-gray-900 mb-2">무상해 미세 탈곡</h4>
+                    <p class="text-xs text-gray-500 leading-relaxed">특수 탈곡 공법으로 속 알맹이의 상처 없이 외피를 깨끗하게 분리합니다.</p>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm relative">
+                    <span class="absolute top-4 right-4 text-3xl font-black text-gray-200">03</span>
+                    <div class="w-10 h-10 bg-brand-green text-white rounded-lg flex items-center justify-center font-bold mb-4">
+                        세척
+                    </div>
+                    <h4 class="font-bold text-lg text-gray-900 mb-2">3회 버블 세척</h4>
+                    <p class="text-xs text-gray-500 leading-relaxed">깨끗한 암반수로 3단계 잔여 과육 및 이물질 세척 공정을 거칩니다.</p>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm relative">
+                    <span class="absolute top-4 right-4 text-3xl font-black text-gray-200">04</span>
+                    <div class="w-10 h-10 bg-brand-green text-white rounded-lg flex items-center justify-center font-bold mb-4">
+                        포장
+                    </div>
+                    <h4 class="font-bold text-lg text-gray-900 mb-2">진공 저온 포장</h4>
+                    <p class="text-xs text-gray-500 leading-relaxed">신선 유지를 위한 진공 소포장 후 아일스팩 동봉 전용박스 발송됩니다.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 4: GINKGO RECIPES & COOKING TIK-TALK -->
+    <section id="recipe" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
+                <div>
+                    <span class="text-brand-green font-bold text-sm tracking-wider uppercase">Delicious Ideas</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-gray-900 mt-2">
+                        초간단 3분 조리법,<br>어떻게 먹어도 맛있는 은행 요리
+                    </h2>
+                </div>
+                <!-- Recipe Tab Buttons -->
+                <div class="flex space-x-2 mt-6 md:mt-0 bg-gray-100 p-1.5 rounded-2xl">
+                    <button onclick="switchTab('salt')" id="tab-salt" class="recipe-tab active px-5 py-2.5 rounded-xl text-sm font-bold transition-all bg-brand-green text-white shadow-sm">
+                        은행 소금구이
+                    </button>
+                    <button onclick="switchTab('garlic')" id="tab-garlic" class="recipe-tab px-5 py-2.5 rounded-xl text-sm font-bold text-gray-600 hover:text-gray-900 transition-all">
+                        은행 마늘 볶음
+                    </button>
+                    <button onclick="switchTab('rice')" id="tab-rice" class="recipe-tab px-5 py-2.5 rounded-xl text-sm font-bold text-gray-600 hover:text-gray-900 transition-all">
+                        건강 영양 은행밥
+                    </button>
+                </div>
+            </div>
+
+            <!-- Dynamic Recipe Content Display -->
+            <div class="bg-brand-cream rounded-3xl p-8 border border-brand-green/10 shadow-lg">
+                <div id="recipe-content-salt" class="recipe-panel grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-5">
+                        <img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=800&q=80" alt="은행 소금구이" class="w-full h-72 object-cover rounded-2xl shadow-md">
+                    </div>
+                    <div class="lg:col-span-7 space-y-4">
+                        <span class="bg-brand-gold/20 text-brand-darkgreen text-xs font-bold px-3 py-1 rounded-md">인기 1위 안주</span>
+                        <h3 class="text-2xl font-bold text-gray-900">고소하고 짭조름한 맥주안주 '은행 소금구이'</h3>
+                        <p class="text-sm text-gray-600">프라이팬에 기름을 살짝 두르고 은행을 노릇하게 볶은 뒤 꽃소금을 솔솔 뿌려주면 완벽한 프리미엄 수제 안주가 완성됩니다.</p>
+                        <div class="space-y-2 pt-2">
+                            <div class="flex items-center gap-3 text-sm text-gray-700">
+                                <span class="w-6 h-6 rounded-full bg-brand-green text-white flex items-center justify-center text-xs font-bold">1</span>
+                                <span>팬에 올리브유나 식용유 1큰술을 두릅니다.</span>
+                            </div>
+                            <div class="flex items-center gap-3 text-sm text-gray-700">
+                                <span class="w-6 h-6 rounded-full bg-brand-green text-white flex items-center justify-center text-xs font-bold">2</span>
+                                <span>중약불에서 은행 15~20알을 3분간 노릇하게 볶습니다.</span>
+                            </div>
+                            <div class="flex items-center gap-3 text-sm text-gray-700">
+                                <span class="w-6 h-6 rounded-full bg-brand-green text-white flex items-center justify-center text-xs font-bold">3</span>
+                                <span>불을 끄고 맛소금 또는 허브소금을 한 꼬집 뿌려 완성합니다.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="recipe-content-garlic" class="recipe-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-5">
+                        <img src="https://images.unsplash.com/photo-1514944288352-fffac99f0bdf?auto=format&fit=crop&w=800&q=80" alt="은행 마늘 볶음" class="w-full h-72 object-cover rounded-2xl shadow-md">
+                    </div>
+                    <div class="lg:col-span-7 space-y-4">
+                        <span class="bg-brand-amber/20 text-brand-amber text-xs font-bold px-3 py-1 rounded-md">이자카야 스타일</span>
+                        <h3 class="text-2xl font-bold text-gray-900">풍미 가득 '통마늘 은행 버터볶음'</h3>
+                        <p class="text-sm text-gray-600">알마늘의 알싸함과 은행의 쫀득함이 버터 풍미 속에서 조화를 이루는 고품격 요리입니다.</p>
+                        <div class="space-y-2 pt-2">
+                            <div class="flex items-center gap-3 text-sm text-gray-700">
+                                <span class="w-6 h-6 rounded-full bg-brand-amber text-white flex items-center justify-center text-xs font-bold">1</span>
+                                <span>버터 1조각을 팬에 녹이고 편마늘을 먼저 볶아 향을 냅니다.</span>
+                            </div>
+                            <div class="flex items-center gap-3 text-sm text-gray-700">
+                                <span class="w-6 h-6 rounded-full bg-brand-amber text-white flex items-center justify-center text-xs font-bold">2</span>
+                                <span>햇은행을 넣고 마늘이 갈색이 될 때까지 함께 볶아줍니다.</span>
+                            </div>
+                            <div class="flex items-center gap-3 text-sm text-gray-700">
+                                <span class="w-6 h-6 rounded-full bg-brand-amber text-white flex items-center justify-center text-xs font-bold">3</span>
+                                <span>굴소스 1/2작은술과 후추를 살짝 곁들여 풍미를 올립니다.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="recipe-content-rice" class="recipe-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-5">
+                        <img src="https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=800&q=80" alt="건강 은행밥" class="w-full h-72 object-cover rounded-2xl shadow-md">
+                    </div>
+                    <div class="lg:col-span-7 space-y-4">
+                        <span class="bg-brand-green/20 text-brand-green text-xs font-bold px-3 py-1 rounded-md">가족 영양식</span>
+                        <h3 class="text-2xl font-bold text-gray-900">구수한 향이 솔솔 '프리미엄 솥밥 은행밥'</h3>
+                        <p class="text-sm text-gray-600">밥할 때 손쉽게 넣어 찰기와 고소함을 배가시켜 주는 온가족 건강 영양밥입니다.</p>
+                        <div class="space-y-2 pt-2">
+                            <div class="flex items-center gap-3 text-sm text-gray-700">
+                                <span class="w-6 h-6 rounded-full bg-brand-green text-white flex items-center justify-center text-xs font-bold">1</span>
+                                <span>씻은 쌀 위에 씻은 햇은행 15~20알을 골고루 올려줍니다.</span>
+                            </div>
+                            <div class="flex items-center gap-3 text-sm text-gray-700">
+                                <span class="w-6 h-6 rounded-full bg-brand-green text-white flex items-center justify-center text-xs font-bold">2</span>
+                                <span>평소 밥물대로 압력밥솥이나 솥밥으로 취사를 진행합니다.</span>
+                            </div>
+                            <div class="flex items-center gap-3 text-sm text-gray-700">
+                                <span class="w-6 h-6 rounded-full bg-brand-green text-white flex items-center justify-center text-xs font-bold">3</span>
+                                <span>뜸을 들이고 뜸 들인 은행밥에 달래양념장을 곁들여 쓱쓱 비벼 드세요.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 5: CUSTOMER REVIEWS & FAQ ACCORDION -->
+    <section id="reviews" class="py-20 bg-brand-cream">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                <!-- Customer Reviews (5 cols) -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div>
+                        <span class="text-brand-green font-bold text-sm tracking-wider uppercase">Real Reviews</span>
+                        <h2 class="text-3xl font-extrabold text-gray-900 mt-2">구매 고객들의 생생한 후기</h2>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm">
+                            <div class="flex items-center justify-between mb-2">
+                                <div class="flex text-amber-400 text-xs">
+                                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                </div>
+                                <span class="text-xs text-gray-400">김*희 님 (500g 구매)</span>
+                            </div>
+                            <p class="text-xs text-gray-700 font-medium">"껍질 안 까도 되는 게 이렇게 편할 줄 몰랐네요! 알도 탱글탱글하고 에어프라이어에 소금 살짝 쳐서 돌리니까 술안주로 최고입니다."</p>
+                        </div>
+
+                        <div class="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm">
+                            <div class="flex items-center justify-between mb-2">
+                                <div class="flex text-amber-400 text-xs">
+                                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                </div>
+                                <span class="text-xs text-gray-400">박*훈 님 (1kg 구매)</span>
+                            </div>
+                            <p class="text-xs text-gray-700 font-medium">"부모님 선물로 보내드렸는데 냄새도 안 나고 깔끔하게 소포장되어 와서 너무 좋아하십니다. 재구매 의사 200% 입니다."</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ Accordion (7 cols) -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div>
+                        <span class="text-brand-green font-bold text-sm tracking-wider uppercase">FAQ</span>
+                        <h2 class="text-3xl font-extrabold text-gray-900 mt-2">자주 묻는 질문</h2>
+                    </div>
+
+                    <div class="space-y-3">
+                        <!-- FAQ Item 1 -->
+                        <div class="bg-white rounded-2xl border border-gray-200 overflow-hidden">
+                            <button onclick="toggleFaq('faq-1')" class="w-full p-5 text-left font-bold text-gray-900 flex justify-between items-center hover:bg-gray-50 transition-colors">
+                                <span>Q. 수령 후 보관은 어떻게 해야 하나요?</span>
+                                <i id="faq-1-icon" class="fa-solid fa-chevron-down text-brand-green transition-transform"></i>
+                            </button>
+                            <div id="faq-1" class="hidden px-5 pb-5 text-xs text-gray-600 leading-relaxed border-t border-gray-100 pt-3">
+                                제품을 수령하신 후 즉시 **냉동 보관(-18℃ 이하)** 하시는 것을 권장합니다. 소분하여 냉동 보관하시면 갓 수확한 신선한 맛과 식감을 최대 1년간 그대로 유지하실 수 있습니다.
+                            </div>
+                        </div>
+
+                        <!-- FAQ Item 2 -->
+                        <div class="bg-white rounded-2xl border border-gray-200 overflow-hidden">
+                            <button onclick="toggleFaq('faq-2')" class="w-full p-5 text-left font-bold text-gray-900 flex justify-between items-center hover:bg-gray-50 transition-colors">
+                                <span>Q. 하루 권장 섭취량은 어느 정도인가요?</span>
+                                <i id="faq-2-icon" class="fa-solid fa-chevron-down text-brand-green transition-transform"></i>
+                            </button>
+                            <div id="faq-2" class="hidden px-5 pb-5 text-xs text-gray-600 leading-relaxed border-t border-gray-100 pt-3">
+                                은행에는 청산배당체 성분이 미량 들어있으므로 익혀 드시는 것이 좋으며, **성인 기준 하루 10~15알, 어린이 기준 3~5알** 섭취를 권장합니다.
+                            </div>
+                        </div>
+
+                        <!-- FAQ Item 3 -->
+                        <div class="bg-white rounded-2xl border border-gray-200 overflow-hidden">
+                            <button onclick="toggleFaq('faq-3')" class="w-full p-5 text-left font-bold text-gray-900 flex justify-between items-center hover:bg-gray-50 transition-colors">
+                                <span>Q. 식당/이자카야 대량 구매(B2B)도 가능한가요?</span>
+                                <i id="faq-3-icon" class="fa-solid fa-chevron-down text-brand-green transition-transform"></i>
+                            </button>
+                            <div id="faq-3" class="hidden px-5 pb-5 text-xs text-gray-600 leading-relaxed border-t border-gray-100 pt-3">
+                                네, 사업자 회원용 5kg / 10kg 벌크 포장 및 주기적인 정기 배송 납품이 가능합니다. 하단 주문서 옵션에서 'B2B 사업자 대량구매'를 선택해 주세요.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 6: ORDER CALCULATOR & STICKY BOTTOM SECTION -->
+    <section id="order" class="py-20 bg-white relative">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-brand-cream border-2 border-brand-green/20 rounded-3xl p-8 sm:p-12 shadow-xl">
+                <div class="text-center mb-10">
+                    <span class="bg-brand-gold/20 text-brand-darkgreen font-bold text-xs px-3 py-1 rounded-full">산지직송 혜택</span>
+                    <h2 class="text-3xl sm:text-4xl font-black text-gray-900 mt-2">프리미엄 햇은행 주문하기</h2>
+                    <p class="text-xs sm:text-sm text-gray-500 mt-2">오후 2시 이전 결제 시 당일 무료 신선 배송 출발!</p>
+                </div>
+
+                <form id="order-form" onsubmit="handleOrderSubmit(event)" class="space-y-8">
+                    <!-- Option Selection Grid -->
+                    <div>
+                        <label class="block text-sm font-bold text-gray-900 mb-3">1. 용량 및 패키지 선택</label>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <!-- Package Option 1 -->
+                            <label class="cursor-pointer">
+                                <input type="radio" name="package" value="500g" data-price="14900" class="peer hidden" checked onchange="calculateTotal()">
+                                <div class="p-4 rounded-2xl border-2 border-gray-200 peer-checked:border-brand-green peer-checked:bg-brand-green/5 transition-all text-center">
+                                    <div class="text-xs font-bold text-brand-green">가정용 소포장</div>
+                                    <div class="text-lg font-black text-gray-900 mt-1">500g (약 200알)</div>
+                                    <div class="text-sm font-semibold text-gray-600 mt-1">14,900원</div>
+                                </div>
+                            </label>
+
+                            <!-- Package Option 2 -->
+                            <label class="cursor-pointer">
+                                <input type="radio" name="package" value="1kg" data-price="26900" class="peer hidden" onchange="calculateTotal()">
+                                <div class="p-4 rounded-2xl border-2 border-gray-200 peer-checked:border-brand-green peer-checked:bg-brand-green/5 transition-all text-center relative">
+                                    <span class="absolute -top-2.5 right-4 bg-brand-amber text-white text-[10px] font-bold px-2 py-0.5 rounded-full">베스트</span>
+                                    <div class="text-xs font-bold text-brand-green">실속 대용량</div>
+                                    <div class="text-lg font-black text-gray-900 mt-1">1kg (약 400알)</div>
+                                    <div class="text-sm font-semibold text-gray-600 mt-1">26,900원</div>
+                                </div>
+                            </label>
+
+                            <!-- Package Option 3 -->
+                            <label class="cursor-pointer">
+                                <input type="radio" name="package" value="b2b" data-price="110000" class="peer hidden" onchange="calculateTotal()">
+                                <div class="p-4 rounded-2xl border-2 border-gray-200 peer-checked:border-brand-green peer-checked:bg-brand-green/5 transition-all text-center">
+                                    <div class="text-xs font-bold text-brand-green">B2B 업소용</div>
+                                    <div class="text-lg font-black text-gray-900 mt-1">5kg 대용량</div>
+                                    <div class="text-sm font-semibold text-gray-600 mt-1">110,000원</div>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Quantity Counter & Total Price -->
+                    <div class="flex flex-col sm:flex-row items-center justify-between border-t border-b border-gray-200/80 py-6 gap-4">
+                        <div class="flex items-center space-x-4">
+                            <span class="text-sm font-bold text-gray-900">수량:</span>
+                            <div class="flex items-center bg-white border border-gray-300 rounded-xl overflow-hidden">
+                                <button type="button" onclick="changeQty(-1)" class="w-10 h-10 text-gray-600 hover:bg-gray-100 font-bold transition-colors">-</button>
+                                <span id="qty-val" class="w-12 text-center font-bold text-gray-900 text-sm">1</span>
+                                <button type="button" onclick="changeQty(1)" class="w-10 h-10 text-gray-600 hover:bg-gray-100 font-bold transition-colors">+</button>
+                            </div>
+                        </div>
+
+                        <div class="text-right">
+                            <span class="text-xs text-gray-500 block">총 결제 예정 금액 (무료배송)</span>
+                            <span id="total-price" class="text-3xl font-black text-brand-amber">14,900원</span>
+                        </div>
+                    </div>
+
+                    <!-- Input Fields -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <input type="text" required placeholder="주문자 성함" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:outline-none focus:border-brand-green text-sm">
+                        <input type="tel" required placeholder="휴대폰 번호 (- 제외)" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:outline-none focus:border-brand-green text-sm">
+                    </div>
+
+                    <button type="submit" class="w-full bg-brand-green hover:bg-brand-darkgreen text-white font-black text-lg py-4 rounded-2xl shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-0.5">
+                        신선 햇은행 주문하기 <i class="fa-solid fa-credit-card ml-2"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-brand-dark text-gray-400 py-12 text-xs border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+                <div class="flex items-center space-x-2">
+                    <div class="w-7 h-7 rounded-full bg-brand-green text-white flex items-center justify-center font-bold text-xs">보</div>
+                    <span class="text-white font-bold text-base">보물은행 (Ginkgo Renewal Project)</span>
+                </div>
+                <div class="flex space-x-6 text-gray-400">
+                    <a href="#" class="hover:text-white">개인정보처리방침</a>
+                    <a href="#" class="hover:text-white">이용약관</a>
+                    <a href="#" class="hover:text-white">입점 문의 (B2B)</a>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-6 text-center md:text-left leading-relaxed">
+                충청남도 공주시 계룡면 청정길 104 보물은행 농업회사법인<br>
+                사업자등록번호: 000-00-00000 | 통신판매업신고: 2026-충남공주-0123호 | 고객센터: 1588-0000<br>
+                © 2026 보물은행 Inc. All Rights Reserved. 본 웹사이트는 리뉴얼 프로젝트 과제용 원페이지 랜딩페이지 프로토타입입니다.
+            </div>
+        </div>
+    </footer>
+
+    <!-- ORDER CONFIRMATION MODAL -->
+    <div id="order-modal" class="fixed inset-0 bg-black/50 z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl p-8 max-w-md w-full text-center space-y-4 shadow-2xl animate-scaleIn">
+            <div class="w-16 h-16 bg-brand-green/10 text-brand-green rounded-full flex items-center justify-center text-3xl mx-auto">
+                <i class="fa-solid fa-circle-check"></i>
+            </div>
+            <h3 class="text-2xl font-bold text-gray-900">주문이 접수되었습니다!</h3>
+            <p class="text-xs text-gray-600">신선한 햇은행을 안전하게 포장하여 빠르게 배송해 드리겠습니다. (시뮬레이션 완료)</p>
+            <button onclick="closeModal()" class="w-full bg-brand-green text-white font-bold py-3 rounded-xl hover:bg-brand-darkgreen transition-colors text-sm">
+                확인
+            </button>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT: HERO FALLING CANVAS & LIFECYCLE DISAPPEARING PARTICLES -->
+    <script>
+        // --- 1. HERO CANVAS PHYSICS & AUTO-FADING GINKGO PARTICLES ---
+        const canvas = document.getElementById('hero-canvas');
+        const ctx = canvas.getContext('2d');
+        let width, height;
+
+        function resizeCanvas() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        // Ginkgo Nut & Leaf Particle Class with Lifetime & Fade-out Logic
+        class Particle {
+            constructor(x, y, isNut = true) {
+                this.x = x || Math.random() * width;
+                this.y = y || -20;
+                this.size = isNut ? Math.random() * 8 + 10 : Math.random() * 10 + 12;
+                this.vx = (Math.random() - 0.5) * 3;
+                this.vy = Math.random() * 3 + 2;
+                this.gravity = 0.15;
+                this.bounce = 0.35;
+                this.rotation = Math.random() * Math.PI * 2;
+                this.vRot = (Math.random() - 0.5) * 0.05;
+                this.isNut = isNut; // Nut or Leaf
+                this.color = isNut ? '#E0A93B' : '#4A5D2A';
+
+                // Fade-out and Lifecycle properties
+                this.opacity = 1.0;
+                this.lifetime = 0; // Frames alive
+                this.maxGroundTime = 120 + Math.random() * 90; // ~2-3.5 seconds on ground before fading
+                this.isFading = false;
+                this.isDead = false;
+            }
+
+            update() {
+                this.lifetime++;
+
+                // Movement physics
+                this.vy += this.gravity;
+                this.x += this.vx;
+                this.y += this.vy;
+                this.rotation += this.vRot;
+
+                // Ground Collision
+                const floorY = height - 35;
+                if (this.y + this.size >= floorY) {
+                    this.y = floorY - this.size;
+                    this.vy = -this.vy * this.bounce;
+                    this.vx *= 0.75; // Friction
+
+                    // Once velocity drops near zero on ground, start timer to fade out
+                    if (Math.abs(this.vy) < 0.5) {
+                        this.isFading = true;
+                    }
+                }
+
+                // Fade-out logic: Gradually diminish opacity after hitting ground or reaching max lifetime
+                if (this.isFading) {
+                    this.opacity -= 0.015; // Smooth fade effect (~1 second fade)
+                    if (this.opacity <= 0) {
+                        this.opacity = 0;
+                        this.isDead = true;
+                    }
+                }
+            }
+
+            draw() {
+                if (this.opacity <= 0) return;
+
+                ctx.save();
+                ctx.globalAlpha = this.opacity;
+                ctx.translate(this.x, this.y);
+                ctx.rotate(this.rotation);
+
+                if (this.isNut) {
+                    // Draw Ginkgo Nut (Golden Oval Shape with Shell Shine)
+                    ctx.beginPath();
+                    ctx.ellipse(0, 0, this.size, this.size * 0.75, 0, 0, Math.PI * 2);
+                    ctx.fillStyle = this.color;
+                    ctx.fill();
+                    ctx.strokeStyle = '#C76A28';
+                    ctx.lineWidth = 1.5;
+                    ctx.stroke();
+
+                    // Inner highlight
+                    ctx.beginPath();
+                    ctx.arc(-this.size * 0.3, -this.size * 0.2, 2, 0, Math.PI * 2);
+                    ctx.fillStyle = 'rgba(255, 255, 255, 0.7)';
+                    ctx.fill();
+                } else {
+                    // Draw Ginkgo Leaf (Fan Shape)
+                    ctx.beginPath();
+                    ctx.moveTo(0, 0);
+                    ctx.arc(0, -this.size, this.size, -Math.PI * 0.7, -Math.PI * 0.3);
+                    ctx.closePath();
+                    ctx.fillStyle = this.color;
+                    ctx.fill();
+                }
+
+                ctx.restore();
+            }
+        }
+
+        const particles = [];
+
+        // Spawn tree particles on scrolling down
+        let lastScrollY = window.scrollY;
+        window.addEventListener('scroll', () => {
+            const currentScrollY = window.scrollY;
+            if (Math.abs(currentScrollY - lastScrollY) > 15) {
+                // Drop 2-3 nuts/leaves per scroll pulse
+                for (let i = 0; i < 3; i++) {
+                    particles.push(new Particle(Math.random() * width, Math.random() * 80, Math.random() > 0.3));
+                }
+            }
+            lastScrollY = currentScrollY;
+        });
+
+        // Trigger manual button tree shake
+        document.getElementById('shake-btn').addEventListener('click', () => {
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    particles.push(new Particle(Math.random() * width, Math.random() * 60, Math.random() > 0.35));
+                }, i * 35);
+            }
+        });
+
+        // Animation Loop with Auto-Removal of Faded Particles
+        function animateCanvas() {
+            ctx.clearRect(0, 0, width, height);
+
+            for (let i = particles.length - 1; i >= 0; i--) {
+                const p = particles[i];
+                p.update();
+                p.draw();
+
+                // Clean up dead particles so canvas stays fast & clutter-free
+                if (p.isDead) {
+                    particles.splice(i, 1);
+                }
+            }
+            requestAnimationFrame(animateCanvas);
+        }
+        animateCanvas();
+
+        // --- 2. RECIPE TAB SWITCHING ---
+        function switchTab(tabKey) {
+            document.querySelectorAll('.recipe-tab').forEach(btn => {
+                btn.classList.remove('bg-brand-green', 'text-white', 'shadow-sm');
+                btn.classList.add('text-gray-600');
+            });
+            document.querySelectorAll('.recipe-panel').forEach(panel => {
+                panel.classList.add('hidden');
+            });
+
+            const activeBtn = document.getElementById(`tab-${tabKey}`);
+            activeBtn.classList.add('bg-brand-green', 'text-white', 'shadow-sm');
+            activeBtn.classList.remove('text-gray-600');
+
+            document.getElementById(`recipe-content-${tabKey}`).classList.remove('hidden');
+        }
+
+        // --- 3. FAQ ACCORDION ---
+        function toggleFaq(id) {
+            const el = document.getElementById(id);
+            const icon = document.getElementById(`${id}-icon`);
+            if (el.classList.contains('hidden')) {
+                el.classList.remove('hidden');
+                icon.style.transform = 'rotate(180deg)';
+            } else {
+                el.classList.add('hidden');
+                icon.style.transform = 'rotate(0deg)';
+            }
+        }
+
+        // --- 4. ORDER CALCULATOR ---
+        let currentQty = 1;
+
+        function changeQty(delta) {
+            currentQty = Math.max(1, currentQty + delta);
+            document.getElementById('qty-val').innerText = currentQty;
+            calculateTotal();
+        }
+
+        function calculateTotal() {
+            const selectedOpt = document.querySelector('input[name="package"]:checked');
+            const unitPrice = parseInt(selectedOpt.getAttribute('data-price'), 10);
+            const total = unitPrice * currentQty;
+            document.getElementById('total-price').innerText = total.toLocaleString() + '원';
+        }
+
+        function handleOrderSubmit(e) {
+            e.preventDefault();
+            document.getElementById('order-modal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('order-modal').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>

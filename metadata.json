@@ -1,0 +1,8 @@
+{
+  "name": "보물은행 - 100% 국산 프리미엄 햇은행 직거래",
+  "description": "충남 공주 100% 국산 친환경 무농약 햇은행 산지직송. 완전 껍질 탈곡, 3단계 암반수 세척, 저온 진공포장 신선 배송.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

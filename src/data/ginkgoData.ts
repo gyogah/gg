@@ -9,14 +9,22 @@ import {
   UserAccount,
 } from '../types';
 
+import logoImg from '../assets/images/logo_bomul_open_letters_1794892249474.jpg';
+import heroImg from '../assets/images/hero_ginkgo_harvest_1794285336758.jpg';
+import packageImg from '../assets/images/product_ginkgo_package_1794285338029.jpg';
+import packageB2BImg from '../assets/images/product_ginkgo_five_clear_bags_1794890382603.jpg';
+import skewersImg from '../assets/images/dish_ginkgo_skewers_1794285337908.jpg';
+import potRiceImg from '../assets/images/dish_ginkgo_pot_rice_1794285338836.jpg';
+import farmImg from '../assets/images/farm_ginkgo_orchard_1794285340149.jpg';
+
 export const GINKGO_IMAGES = {
-  logo: '/src/assets/images/logo_bomul_open_letters_1794892249474.jpg',
-  hero: '/src/assets/images/hero_ginkgo_harvest_1794285336758.jpg',
-  package: '/src/assets/images/product_ginkgo_package_1794285338029.jpg',
-  packageB2B: '/src/assets/images/product_ginkgo_five_clear_bags_1794890382603.jpg',
-  skewers: '/src/assets/images/dish_ginkgo_skewers_1794285337908.jpg',
-  potRice: '/src/assets/images/dish_ginkgo_pot_rice_1794285338836.jpg',
-  farm: '/src/assets/images/farm_ginkgo_orchard_1794285340149.jpg',
+  logo: logoImg,
+  hero: heroImg,
+  package: packageImg,
+  packageB2B: packageB2BImg,
+  skewers: skewersImg,
+  potRice: potRiceImg,
+  farm: farmImg,
 };
 
 export const PRODUCT_PACKAGES: ProductPackage[] = [

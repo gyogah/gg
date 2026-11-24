@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { X, Search, Truck, CheckCircle2, Clock, PackageCheck, AlertCircle, Copy, Check } from 'lucide-react';
 import { OrderRecord } from '../types';
+import { GINKGO_IMAGES } from '../data/ginkgoData';
 
 interface OrderLookupModalProps {
   isOpen: boolean;
@@ -54,7 +55,7 @@ export const OrderLookupModal: React.FC<OrderLookupModalProps> = ({
                   countEstimate: '4인 가족 기준 25회분',
                   description: '',
                   packagingDetails: '지퍼백 (250g × 4개)',
-                  imageUrl: '/src/assets/images/hero_ginkgo_harvest_1794285336758.jpg',
+                  imageUrl: GINKGO_IMAGES.hero,
                 },
                 quantity: 1,
                 selectedAddons: [],

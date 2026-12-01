@@ -96,6 +96,9 @@ export const Footer: React.FC<FooterProps> = ({
               © 2026 보물은행 Inc. All rights reserved. 100% 국내산 햇은행 산지직거래 공식 플랫폼.
             </p>
             <p className="text-stone-500 text-[11px] pt-1">
+              아이디어 기획 · 컨셉 설계 및 상세 페이지 구성: 기획자
+            </p>
+            <p className="text-stone-500 text-[11px]">
               Credit: 본 프로토타입 페이지의 기획 보조 및 연출 이미지는 생성형 AI 도구를 활용하여 제작되었습니다.
             </p>
           </div>
@@ -116,6 +119,9 @@ export const Footer: React.FC<FooterProps> = ({
               <Mail className="w-3.5 h-3.5 text-stone-400" />
               <span>contact@bomulginkgo.kr</span>
             </div>
+            <p className="pt-2 border-t border-stone-700/70 text-[11px] text-stone-400">
+              본 고객센터 메일 주소와 전화번호는 모두 가상입니다.
+            </p>
           </div>
         </div>
       </div>

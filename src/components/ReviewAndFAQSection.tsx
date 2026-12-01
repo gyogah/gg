@@ -55,7 +55,7 @@ export const ReviewAndFAQSection: React.FC<ReviewAndFAQSectionProps> = ({
                   Real Reviews
                 </span>
                 <h2 className="text-3xl font-extrabold text-stone-900 mt-2">
-                  구매 고객 리얼 후기
+                  예시 후기
                 </h2>
               </div>
               <button

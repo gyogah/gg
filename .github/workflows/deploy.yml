@@ -1,27 +1,21 @@
-# Simple workflow for deploying static content to GitHub Pages
-name: Deploy static content to Pages
+# Build and deploy Vite React app to GitHub Pages
+name: Deploy to GitHub Pages
 
 on:
-  # Runs on pushes targeting the default branch
   push:
     branches: ['main']
-
-  # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
 
-# Sets the GITHUB_TOKEN permissions to allow deployment to GitHub Pages
 permissions:
   contents: read
   pages: write
   id-token: write
 
-# Allow one concurrent deployment
 concurrency:
   group: 'pages'
   cancel-in-progress: true
 
 jobs:
-  # Single deploy job since we're just deploying
   deploy:
     environment:
       name: github-pages
@@ -35,11 +29,17 @@ jobs:
         with:
           node-version: lts/*
       - name: Install dependencies
-        run: npm install
-      - name: Build
-        run: npm run build -- --base=/gg/
+        run: npm install --no-audit --no-fund
+      - name: Type check
+        run: npm run lint
       - name: Setup Pages
+        id: pages
         uses: actions/configure-pages@v5
+      - name: Build
+        run: |
+          BASE_PATH="${{ steps.pages.outputs.base_path }}"
+          BASE_PATH="${BASE_PATH%/}/"
+          npm run build -- --base="$BASE_PATH"
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:

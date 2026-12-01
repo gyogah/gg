@@ -51,7 +51,12 @@ export default function App() {
   const [user, setUser] = useState<UserAccount>(() => {
     try {
       const saved = localStorage.getItem(USER_STORAGE_KEY);
-      if (saved) return JSON.parse(saved);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (parsed && typeof parsed === 'object' && Array.isArray(parsed.pointHistory)) {
+          return parsed;
+        }
+      }
     } catch {
       // ignore storage errors
     }
@@ -62,7 +67,12 @@ export default function App() {
   const [recentOrders, setRecentOrders] = useState<OrderRecord[]>(() => {
     try {
       const saved = localStorage.getItem(ORDERS_STORAGE_KEY);
-      if (saved) return JSON.parse(saved);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed)) {
+          return parsed;
+        }
+      }
     } catch {
       // ignore storage errors
     }
